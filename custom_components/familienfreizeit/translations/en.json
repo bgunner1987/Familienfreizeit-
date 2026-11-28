@@ -1,0 +1,45 @@
+{
+  "title": "Familienfreizeit",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect Familienfreizeit",
+        "description": "No external API keys. The secret is created during Pi installation.",
+        "data": {
+          "backend_url": "Pi backend URL",
+          "service_secret": "Local service secret (leave empty in options to keep)",
+          "home_zone": "Home zone",
+          "weather_entity": "Optional weather entity",
+          "mode": "Family mode"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot connect to the Pi backend.",
+      "invalid_auth": "Invalid service secret.",
+      "invalid_config": "Invalid configuration or API version."
+    },
+    "abort": {
+      "already_configured": "Already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Connection and context",
+        "data": {
+          "backend_url": "Pi backend URL",
+          "service_secret": "Local service secret (leave empty in options to keep)",
+          "home_zone": "Home zone",
+          "weather_entity": "Optional weather entity",
+          "mode": "Family mode"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot connect to the Pi backend.",
+      "invalid_auth": "Invalid service secret.",
+      "invalid_config": "Invalid configuration or API version."
+    }
+  }
+}

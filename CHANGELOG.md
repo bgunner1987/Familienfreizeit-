@@ -1,0 +1,38 @@
+# Änderungen
+
+## 0.5.1 – 28.11.2026
+
+- **Fahrzeug für die Fahrtkosten:** Verbrenner (l/100 km, €/l) oder Elektroauto (kWh/100 km, €/kWh) im Profil unter „Fahrtkosten“. Karten rechnen mit dem gewählten Fahrzeug; sind beide ausgefüllt, zeigt die Detailansicht beide Werte im Vergleich. Ist für das gewählte Fahrzeug nichts eingetragen, wird das andere genommen.
+- **Neue HA-Entität „Fahrzeug“** (Auswahl Verbrenner/Elektroauto) zum schnellen Umschalten, z. B. auf dem Dashboard.
+- **HACS/GitHub:** Integration liegt im Repository `bgunner1987/Familienfreizeit-` mit `hacs.json`; Manifest verweist auf das Repository. Update-Anleitung jetzt `UPDATE.md`.
+
+## 0.5.0 – 28.11.2026
+
+**Sonntag repariert (drei Ursachen):**
+- Auswahl erfolgt jetzt *je Tag*: bis zu 10 Vorschläge für Samstag und eigene 10 für Sonntag. Vorher wurden die Top 10 fürs ganze Wochenende gewählt und am Sonntag danach alles Vergangene gestrichen (nachgestellt: 12 Sonntagstermine → 1 Vorschlag; jetzt 10).
+- Lüneburger Kalender wird je Tag abgefragt (bis 6 Seiten à 24 pro Tag statt 3 Seiten fürs Wochenende, chronologisch). Bestätigt der Anbieter den Einzeltagfilter nicht, wird automatisch der bewährte Wochenendfilter mit bis zu 12 Seiten genutzt.
+- „Neu prüfen“ am Sonntag liest das laufende Wochenende statt des nächsten.
+
+**Zeigen statt verstecken:** Unklares bleibt sichtbar, mit Hinweis und Punktabzug: geschätzte/unbekannte Fahrzeit, Kleinkind-Eignung unklar, mehrtägige Angebote (Weihnachtsmärkte, Ausstellungen; vorher komplett ausgeschlossen). Ausgeschlossen wird nur Belegtes: gesperrt, Ausschlusswort, ausdrückliche Altersgrenze, berechnete Fahrzeit über dem Limit.
+
+**Fahrzeit:** Ohne exakte Adresse wird der Ort (Ortsliste ~55 Orte, PLZ-Mittelpunkt aus dem lokalen OSM-Adressbestand oder bekannter Ausflugsort) an den lokalen Router gegeben; ohne Router grobe Schätzung (Luftlinie × 1,35, Ø 55 km/h, Elbquerung +15 Min.). Immer als „geschätzt“ gekennzeichnet.
+
+**Lernen:** Sterne, „Interessiert mich/Eher nicht“, Merken, Sperren wirken jetzt auf *ähnliche* Angebote (Kategorie, Ort, Veranstalter-Website, Titelwörter), nicht nur auf genau denselben Termin. Karte zeigt z. B. „Ähnlich wie ‚Kinderflohmarkt Reppenstedt‘ (5★)“. Gewichtung der eigenen Bewertungen 0,10 → 0,30 (nur wenn nie geändert).
+
+**Quellen & Ziele:** 8 recherchierte Ausflugsziele mit Öffnungszeiten je Saison, Schließtagen und Preisen (Biosphaerium, SaLü, Wildpark Lüneburger Heide, Museum Lüneburg, Salzmuseum, alcino, Schiffshebewerk, Wasserturm). 5 weitere Flohmarkt-PLZ-Gebiete. Einmalige Übernahme in bestehende Installationen; Gelöschtes/Bearbeitetes bleibt unangetastet.
+
+**Dashboard:** Umschalter Samstag/Sonntag mit Anzahl, automatisch Sonntag am Sonntag; Hinweis-Chips; „auch Sonntag“; „passt zu euren Bewertungen“; Zeile „Gelernt aus N Rückmeldungen“; kompaktere Karten mit 👍/👎; Kosten zeigen Fahrt auch bei unbekanntem Eintritt.
+
+**Behoben:** Kalenderbericht stürzte ab, wenn nach einem fehlgeschlagenen Kalenderabruf ein erfolgreicher folgte (KeyError).
+
+**Update:** `deploy/update_pi.py` (Sicherung, Neubau über `manage.py update`, automatische Code-Rücknahme bei Fehler) und Copy-Paste-Teile `START_PI_050_UPDATE`. Siehe `UPDATE.md`.
+
+## 0.4.0 + Quellenfix1 – 18.11.2026
+
+Fehlendes, unverändertes Laufzeitmodul `ff_select/social.py` ergänzt. `PublicFetcher.fetch()` importiert es erst beim Aufruf; das ursprüngliche Pi-Paket konnte deshalb gesund starten und alte Karten anzeigen, während jeder frische Quellenabruf vor dem Netzaufruf mit `ModuleNotFoundError` abbrach. Die bisherigen API-/Parser-Tests deckten diese Paketgrenze nicht ab. Neuer isolierter Laufzeit-/Importtest reproduziert den Fehler und prüft den richtigen Netzwerk-Einstieg bis zur Quellen-API. Kleiner Pi-Starter ergänzt die Datei aus der vorhandenen 0.3.4-Installation mit SHA-Abgleich und startet ausschließlich das eigene gesicherte Backend-Update. HA-Dateien, Router, Profile und fremde Dienste benötigen keine Änderung. Frischer Internetlauf im Heimnetz nach Anwendung noch zu bestätigen.
+
+## 0.4.0 – 17.11.2026
+
+Neues getrenntes Bedienpaket auf dem geprüften 0.3.4-Quellen-/Routingkern. Persistente authentifizierte API, HA-Config-/Options-Flow, lokale Assets/Panel/Karten, Quellen- und Profilverwaltung, Besuche/Sterne/Archiv, feste Wochenjobs, Datenübernahme, Backup/Restore/Update/Rollback und Installer. Quellen- und Modellzeit werden getrennt angezeigt. Kein Routergraph-Neuaufbau; keine Jetson-Inbetriebnahme.
+
+Der 0.3.4-Leser für vollständige begrenzte Routerantworten bleibt bytegleich erhalten. Auch der neue HA-HTTP-Client liest vollständige, größenbegrenzte JSON-Antworten über mehrere Chunks. Die noch offene reale Pi-/HA-/iPhone-Abnahme und ursprüngliche Gesamtprodukt-Lücken sind ausdrücklich dokumentiert.

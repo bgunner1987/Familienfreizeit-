@@ -1,0 +1,45 @@
+{
+  "title": "Familienfreizeit",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Familienfreizeit verbinden",
+        "description": "Keine externen API-Schlüssel. Das Secret entsteht lokal bei der Pi-Installation.",
+        "data": {
+          "backend_url": "Pi-Backend-URL",
+          "service_secret": "Lokales Service-Secret (in Optionen leer = behalten)",
+          "home_zone": "Heimzone",
+          "weather_entity": "Wetter-Entity (optional, z. B. weather.zuhause)",
+          "mode": "Begleitung"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Pi-Backend nicht erreichbar. URL und Port prüfen.",
+      "invalid_auth": "Service-Secret ungültig.",
+      "invalid_config": "Konfiguration oder API-Version ungültig."
+    },
+    "abort": {
+      "already_configured": "Dieses Backend ist bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Verbindung und Kontext",
+        "data": {
+          "backend_url": "Pi-Backend-URL",
+          "service_secret": "Lokales Service-Secret (in Optionen leer = behalten)",
+          "home_zone": "Heimzone",
+          "weather_entity": "Wetter-Entity (optional, z. B. weather.zuhause)",
+          "mode": "Begleitung"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Pi-Backend nicht erreichbar. URL und Port prüfen.",
+      "invalid_auth": "Service-Secret ungültig.",
+      "invalid_config": "Konfiguration oder API-Version ungültig."
+    }
+  }
+}

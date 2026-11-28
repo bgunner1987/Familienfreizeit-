@@ -1,0 +1,10 @@
+refresh:
+  name: Neu prüfen
+  description: Startet einen gesperrten, dauerhaften Wochenendlauf. Erfordert Adminrechte oder eine lokale Automation.
+  fields:
+    entry_id:
+      name: Integrationseintrag
+      description: Bei mehreren Backends dessen Config-Entry-ID angeben.
+      example: "0123456789abcdef0123456789abcdef"
+      selector:
+        text:
