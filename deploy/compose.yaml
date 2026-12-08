@@ -1,0 +1,44 @@
+name: familienfreizeit-bedienung
+services:
+  backend:
+    build:
+      context: ../backend
+    image: familienfreizeit-bedienung:0.4.0
+    user: "${FF_UID:?}:${FF_GID:?}"
+    init: true
+    restart: unless-stopped
+    # Existing OSRM is deliberately bound to host loopback. The backend listens
+    # only on FF_HOST, a checked concrete LAN address; no Docker socket is mounted.
+    network_mode: host
+    environment:
+      FF_HOST: ${FF_BIND_IP:?}
+      FF_PORT: ${FF_PORT:-8766}
+      FF_SECRET_FILE: /run/secrets/service_secret
+      FF_DATA_DIR: /data
+      FF_ROUTING_DIR: /routing
+      FF_SCHEDULER: "1"
+      TZ: Europe/Berlin
+    volumes:
+      - ../data:/data
+      - ${FF_ROUTING_DIR:?}:/routing:ro
+    secrets:
+      - service_secret
+    read_only: true
+    tmpfs:
+      - /tmp:rw,size=64m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 512m
+    memswap_limit: 512m
+    cpus: 1
+    pids_limit: 96
+    labels:
+      io.familienfreizeit.component: bedienpaket-0.4
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"
+secrets:
+  service_secret:
+    file: ../secrets/service_secret

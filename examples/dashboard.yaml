@@ -1,0 +1,7 @@
+# Zusätzliche Karte über Dashboard bearbeiten → Karte hinzufügen → Manuell.
+# Integration vorher über Geräte & Dienste einrichten. Keine neue JS-Ressource erforderlich.
+type: custom:familienfreizeit-card
+view: compact
+# view: full
+# view: sources
+# entry_id: NUR_BEI_MEHREREN_INSTANZEN_AUS_STATUSSENSOR

@@ -1,0 +1,57 @@
+All checks passed!
+Success: no issues found in 8 source files
+........................................................................ [ 97%]
+..                                                                       [100%]
+=============================== warnings summary ===============================
+../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+tests/test_backend.py::BackendTests::test_admin_sources_regular_user_cannot_mutate
+  /workspace/scratch/1eb8b8686645/familienfreizeit-bedienpaket-v0.4.0/backend/ff_app/api.py:88: NotAppKeyWarning: It is recommended to use web.RequestKey instances for keys.
+  https://docs.aiohttp.org/en/stable/web_advanced.html#request-s-storage
+    request["role"] = "user"
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+74 passed, 2 warnings in 12.76s
+........................................................................ [ 39%]
+..................................................... [ 69%]
+........................................................                 [100%]
+=============================== warnings summary ===============================
+../../../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+181 passed, 1 warning, 19 subtests passed in 2.92s
+✔ Mode switching reuses actual rows without collection (1.675974ms)
+✔ Market and destination filters (0.262485ms)
+✔ No router yields empty approved view, not fake events (2.07047ms)
+✔ Manual review is its own view and never falls back to the family shortlist (3.978627ms)
+✔ Ready candidates open first, offline candidates remain preview (1.115963ms)
+✔ Two directions are independently rounded and marked as estimates (2.123465ms)
+✔ Missing points and invalid or stale routes are explicit (0.503096ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 285.889813
+Familienfreizeit 0.4.0
+PASS Fixture HTML → Parser → SQLite → Ranking → echte Karte (3 Angebote)
+PASS Detaildialog mit Quellen, Anfahrt und offenen Preisen
+PASS Kartenaktionen: Favorit, Besuch, Notiz, Sterne ändern/entfernen
+PASS Begleitung wechseln ohne Quellenabruf
+PASS Kompakte Ansicht: Highlight und zwei weitere Tipps
+PASS Admin-Quellenansicht: hinzufügen, pausieren, löschen
+PASS Unberechtigter Quellenzugriff verweigert; Pi-Ausfall sichtbar
+PASS Echter Backendprozess-Neustart: Besuch, Notiz, Favorit und 4 Sterne erhalten
+Python-3.11-Syntax, Manifest, Übersetzungen und lokale HA-Assets geprüft. Kein HA-Core-Livetest.

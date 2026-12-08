@@ -1,0 +1,349 @@
+[
+  {
+    "title": "Biosphaerium Elbtalaue (Schloss Bleckede)",
+    "url": "https://www.biosphaerium.de/biosphaerium-elbtalaue/anfahrt-oeffnungszeiten-preise.html",
+    "location": "Schlossstraße 10, 21354 Bleckede",
+    "description": "Infozentrum der Elbtalaue im Schloss: Aquarien mit Elbfischen, lebende Biber, Storchenkamera und Aussichtsturm. Kurz, wetterfest und direkt vor der Haustür.",
+    "category": "exhibition",
+    "cooldown_key": "museum",
+    "indoor": true,
+    "min_age": 0,
+    "opening": {
+      "5": [
+        "10:00-17:00"
+      ],
+      "6": [
+        "10:00-17:00"
+      ]
+    },
+    "closed_dates": [
+      "12-24",
+      "12-25",
+      "12-26",
+      "12-31",
+      "01-01"
+    ],
+    "opening_note": "Wochenende ganzjährig 10–17 Uhr (Jan/Feb nur Sa+So, März Mi–So, Apr–Okt täglich, Nov/Dez Mi–So); geschlossen 24.–26.12., 31.12., 1.1.",
+    "price": {
+      "adult": 4.0,
+      "child": 3.0,
+      "child_under": 18,
+      "child_free_under": 6,
+      "evidence": "Erwachsene 4,00 €; Kinder ab 6 Jahren 3,00 €; Kinder unter 6 frei; Familienkarte 9,00 € (max. 2 Erwachsene + schulpflichtige Kinder)",
+      "url": "https://www.biosphaerium.de/biosphaerium-elbtalaue/anfahrt-oeffnungszeiten-preise.html"
+    },
+    "venue_names": [
+      "Biosphaerium",
+      "Schloss Bleckede",
+      "Elbschloss Bleckede"
+    ],
+    "tags": [
+      "Tiere",
+      "Wasser",
+      "wetterfest"
+    ],
+    "evidence": "Offizielle Seite Biosphaerium: Öffnungszeiten 10–17 Uhr je Saison, Schließtage und Eintrittspreise (abgerufen 28.11.2026)",
+    "_checked": "2026-11-28T15:00:00+00:00"
+  },
+  {
+    "title": "SaLü Salztherme Lüneburg – Wasserviertel",
+    "url": "https://www.salue.info/infos-service/tarife-preise",
+    "location": "Uelzener Straße 1-5, 21335 Lüneburg",
+    "description": "Erlebnisbad mit Sole-Wellenbad, Außenbecken und Kinderbereich. Kinder bis einschließlich 3 Jahre frei.",
+    "category": "swimming",
+    "cooldown_key": "swimming",
+    "indoor": true,
+    "min_age": 0,
+    "opening": {
+      "5": [
+        "10:00-22:00"
+      ],
+      "6": [
+        "10:00-20:00"
+      ]
+    },
+    "opening_note": "Wasserviertel Sa 10–22 Uhr, So 10–20 Uhr; Feiertage beim Bad prüfen",
+    "price": {
+      "adult": 18.5,
+      "child": 10.5,
+      "child_under": 17,
+      "child_free_under": 4,
+      "evidence": "4-Stunden-Ticket am Wochenende: Erwachsene 17,50 € + 1,00 € Wochenendzuschlag, Kinder 4–16 Jahre 10,00 € + 0,50 €; Kinder bis einschließlich 3 Jahre frei",
+      "url": "https://www.salue.info/infos-service/tarife-preise"
+    },
+    "venue_names": [
+      "SaLü",
+      "Salztherme Lüneburg"
+    ],
+    "tags": [
+      "Baden",
+      "wetterfest"
+    ],
+    "evidence": "Offizielle Seiten SaLü: Öffnungszeiten Wasserviertel und Tarife (abgerufen 28.11.2026)",
+    "_checked": "2026-11-28T15:00:00+00:00"
+  },
+  {
+    "title": "Wildpark Lüneburger Heide",
+    "url": "https://wild-park.de/besucherinformationen/",
+    "location": "Wildpark 1, 21271 Hanstedt-Nindorf",
+    "description": "Großer Wildpark mit über 1.000 Tieren, Streichelgehegen und Bollerwagen-Verleih. Ganzjährig geöffnet, eher ein Tagesausflug.",
+    "category": "nature",
+    "cooldown_key": "animals",
+    "indoor": false,
+    "min_age": 0,
+    "opening_seasons": [
+      {
+        "months": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "opening": {
+          "5": [
+            "08:00-19:00"
+          ],
+          "6": [
+            "08:00-19:00"
+          ]
+        },
+        "note": "Einlass bis 17:30 Uhr"
+      },
+      {
+        "months": [
+          11,
+          12,
+          1,
+          2
+        ],
+        "opening": {
+          "5": [
+            "09:30-16:30"
+          ],
+          "6": [
+            "09:30-16:30"
+          ]
+        },
+        "note": "Einlass bis 15:30 Uhr"
+      }
+    ],
+    "opening_note": "März–Okt 8–19 Uhr (Einlass bis 17:30), Nov–Feb 9:30–16:30 Uhr (Einlass bis 15:30); 24./31.12. 9:30–15 Uhr",
+    "price": {
+      "adult": 17.0,
+      "child": 15.0,
+      "child_under": 15,
+      "child_free_under": 3,
+      "evidence": "Erwachsene 17,00 €; Kinder 3–14 Jahre 15,00 €; Kinder unter 3 frei; Familie 2+2 62,00 €",
+      "url": "https://wild-park.de/besucherinformationen/"
+    },
+    "venue_names": [
+      "Wildpark Lüneburger Heide"
+    ],
+    "tags": [
+      "Tiere",
+      "draußen",
+      "Tagesausflug"
+    ],
+    "evidence": "Offizielle Besucherinformationen Wildpark Lüneburger Heide: Öffnungszeiten Sommer/Winter und Ticketpreise (abgerufen 28.11.2026)",
+    "_checked": "2026-11-28T15:00:00+00:00"
+  },
+  {
+    "title": "Museum Lüneburg",
+    "url": "https://museumlueneburg.de/",
+    "location": "Willy-Brandt-Straße 1, 21335 Lüneburg",
+    "description": "Stadt- und Naturmuseum mit Familienprogramm; Kinder und Jugendliche frei.",
+    "category": "exhibition",
+    "cooldown_key": "museum",
+    "indoor": true,
+    "min_age": 0,
+    "opening": {
+      "5": [
+        "10:00-18:00"
+      ],
+      "6": [
+        "10:00-18:00"
+      ]
+    },
+    "opening_note": "Sa, So und feiertags 10–18 Uhr",
+    "price": {
+      "adult": 10.0,
+      "child_free_under": 18,
+      "evidence": "Regulär 10 €, ermäßigt 6 €; Kinder und Jugendliche frei",
+      "url": "https://museumlueneburg.de/"
+    },
+    "venue_names": [
+      "Museum Lüneburg"
+    ],
+    "tags": [
+      "Museum",
+      "wetterfest"
+    ],
+    "evidence": "Offizielle Seite Museum Lüneburg: Öffnungszeiten Wochenende und Eintritt (abgerufen 28.11.2026)",
+    "_checked": "2026-11-28T15:00:00+00:00"
+  },
+  {
+    "title": "Deutsches Salzmuseum",
+    "url": "https://www.salzmuseum.de/",
+    "location": "Sülfmeisterstraße 1, 21335 Lüneburg",
+    "description": "Industriedenkmal Saline: Sole probieren, Salzkristalle ansehen, regelmäßige Familienführungen. Unter 18 frei.",
+    "category": "exhibition",
+    "cooldown_key": "museum",
+    "indoor": true,
+    "min_age": 0,
+    "opening": {
+      "5": [
+        "10:00-17:00"
+      ],
+      "6": [
+        "10:00-17:00"
+      ]
+    },
+    "opening_note": "Di–So 10–17 Uhr; Siedehütte derzeit nur teilweise geöffnet",
+    "price": {
+      "adult": 10.0,
+      "child_free_under": 18,
+      "evidence": "Erwachsene 10 €, ermäßigt 6 €, unter 18 frei",
+      "url": "https://www.salzmuseum.de/"
+    },
+    "venue_names": [
+      "Salzmuseum",
+      "Deutsches Salzmuseum",
+      "Saline Lüneburg"
+    ],
+    "tags": [
+      "Museum",
+      "wetterfest"
+    ],
+    "evidence": "Offizielle Seite Deutsches Salzmuseum: Öffnungszeiten und Eintritt (abgerufen 28.11.2026)",
+    "_checked": "2026-11-28T15:00:00+00:00"
+  },
+  {
+    "title": "alcino Indoorspielplatz Adendorf",
+    "url": "https://www.alcino.de/",
+    "location": "Scharnebecker Weg 23, 21365 Adendorf",
+    "description": "Indoorspielplatz mit Riesenbällebad, Klettern und Trampolinen. Ob es einen Kleinkindbereich gibt, steht nicht auf der Startseite – vorher kurz anrufen (04131 2848668).",
+    "category": "play",
+    "cooldown_key": "play",
+    "indoor": true,
+    "opening": {
+      "5": [
+        "10:00-19:00"
+      ],
+      "6": [
+        "10:00-19:00"
+      ]
+    },
+    "opening_note": "Sa, So und feiertags 10–19 Uhr; Mo/Di geschlossen",
+    "venue_names": [
+      "alcino"
+    ],
+    "tags": [
+      "Spielen",
+      "wetterfest"
+    ],
+    "evidence": "Offizielle Seite alcino: Öffnungszeiten Wochenende 10–19 Uhr (abgerufen 28.11.2026); Preise dort nicht auf der Startseite",
+    "_checked": "2026-11-28T15:00:00+00:00"
+  },
+  {
+    "title": "Schiffshebewerk Scharnebeck",
+    "url": "https://www.niedersachsen-tourism.com/poi/lueneburg-boat-lift-scharnebeck",
+    "location": "Adendorfer Straße 44, 21379 Scharnebeck",
+    "description": "Riesiger Aufzug für Binnenschiffe (38 m Hub). Von außen ganzjährig zugänglich – Schiffe beim Heben zuschauen, kurzer Spaziergang am Kanal. Führungen nach Anmeldung.",
+    "category": "sightseeing",
+    "cooldown_key": "other",
+    "indoor": false,
+    "min_age": 0,
+    "opening_seasons": [
+      {
+        "months": [
+          11,
+          12,
+          1,
+          2
+        ],
+        "opening": {
+          "5": [
+            "10:00-16:00"
+          ],
+          "6": [
+            "10:00-16:00"
+          ]
+        },
+        "note": "Tageslicht"
+      },
+      {
+        "months": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "opening": {
+          "5": [
+            "10:00-18:00"
+          ],
+          "6": [
+            "10:00-18:00"
+          ]
+        },
+        "note": "Tageslicht"
+      }
+    ],
+    "opening_note": "Außengelände ganzjährig zugänglich; Zeitfenster sind eine Tageslicht-Empfehlung, keine Öffnungszeiten",
+    "venue_names": [
+      "Schiffshebewerk",
+      "Schiffshebewerk Lüneburg"
+    ],
+    "tags": [
+      "Technik",
+      "draußen",
+      "kurz"
+    ],
+    "evidence": "Niedersachsen-Tourismus: Schiffshebewerk ganzjährig zugänglich, Parkplatz am Hebewerk (abgerufen 28.11.2026)",
+    "_checked": "2026-11-28T15:00:00+00:00",
+    "access": "open_access"
+  },
+  {
+    "title": "Wasserturm Lüneburg",
+    "url": "https://www.lueneburg.info/wasserturm-lueneburg",
+    "location": "Am Wasserturm 1, 21335 Lüneburg",
+    "description": "Aussichtsturm über der Altstadt. Laut Stadtinfo kinderwagentauglich und bis zur 6. Etage barrierefrei; Wickeltisch vorhanden.",
+    "category": "sightseeing",
+    "cooldown_key": "other",
+    "indoor": true,
+    "stroller": true,
+    "min_age": 0,
+    "opening": {
+      "5": [
+        "10:00-18:00"
+      ],
+      "6": [
+        "10:00-18:00"
+      ]
+    },
+    "opening_note": "Täglich 10–18 Uhr",
+    "price": {
+      "adult": 6.0,
+      "child_free_under": 6,
+      "evidence": "Erwachsene 6,00 €, ermäßigt 5,00 €, Familie 12,00 €, Kinder unter 6 frei",
+      "url": "https://www.lueneburg.info/wasserturm-lueneburg"
+    },
+    "venue_names": [
+      "Wasserturm Lüneburg"
+    ],
+    "tags": [
+      "Aussicht",
+      "kurz"
+    ],
+    "evidence": "Lüneburg Marketing (lueneburg.info): Öffnungszeiten, Eintritt, Kinderwagen-Hinweis (abgerufen 28.11.2026)",
+    "_checked": "2026-11-28T15:00:00+00:00"
+  }
+]

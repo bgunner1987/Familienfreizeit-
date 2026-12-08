@@ -1,0 +1,35 @@
+[
+  {
+    "id": "khk",
+    "title": "Kultur- und Heimatkreis Bleckede",
+    "url": "https://www.khk-bleckede.de/veranstaltungen/",
+    "note": "Offizieller Veranstaltungs-RSS mit ausdrücklich datiertem Beschreibungstext; ergänzend HTML/Details. pubDate wird nicht als Eventdatum übernommen."
+  },
+  {
+    "id": "lueneburg",
+    "title": "Lüneburg und Region",
+    "url": "https://www.lueneburg.info/veranstaltungen/veranstaltungskalender/veranstaltungen-in-der-region",
+    "note": "Öffentlicher Kalender: geprüftes Datumsformat für nächstes Samstag/Sonntag-Wochenende; bis 3 Seiten à 24 Zeilen, anschließend höchstens 4 Details. Kalendereinträge sind keine Familienempfehlungen."
+  },
+  {
+    "id": "tourismus",
+    "title": "Touristinformation Bleckede",
+    "url": "https://www.bleckede-tourismus.de/service/veranstaltungen.html",
+    "note": "Tatsächlich verlinkter öffentlicher entdecke-nds-Kalender wird einmal lesend geprüft; JavaScript-App ohne parsebare Fakten bleibt teilweise unterstützt.",
+    "calendar_urls": [
+      "https://www.entdecke-nds.de/de/entdecke-nds/wlan/search/Event/view:map,half/layout:card/mode:next_months,3/sort:chronological/limit:12/latitude:53.2933058/longitude:10.7299955/radius:14/radiusSearchInputMode:InputString/radiusSearchInputModeValue:Bleckede,%2021354,%20Niedersachsen,%20DE"
+    ]
+  },
+  {
+    "id": "stadt",
+    "title": "Stadt Bleckede",
+    "url": "https://www.bleckede.de/home/kultur-freizeit-tourismus/veranstaltungen/veranstaltungskalender.aspx",
+    "note": "IMX-JavaScript-Widget 141 erkannt. Ohne geprüften Datenadapter kein Eventimport; ehrliche Diagnose."
+  },
+  {
+    "id": "dahlenburg",
+    "title": "Dahlenburg",
+    "url": "https://www.dahlenburg.de/home/kultur-freizeit-tourismus/veranstaltungen/veranstaltungen-events-2.aspx",
+    "note": "Datierte redaktionelle Hinweise werden gelesen. Externes älteres Infomax-JS-Widget separat als noch nicht unterstützt benannt."
+  }
+]
