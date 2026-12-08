@@ -5,9 +5,12 @@ für **Samstag und Sonntag**, mit Fahrzeit, Familienkosten (Verbrenner oder Elek
 Merkliste, Besuchen und Sternen. Bewertungen wirken auf ähnliche Angebote – Gutes kommt in
 ähnlicher Form wieder, Unpassendes rutscht nach hinten.
 
-Dieses Repository enthält die **Home-Assistant-Integration** samt Dashboard-Karte und Seitenleisten-Panel.
-Die Auswahl selbst (Quellen lesen, Fahrzeiten, Ranking) läuft im **Familienfreizeit-Backend auf einem
-Raspberry Pi** im Heimnetz. Ohne dieses Backend lässt sich die Integration nicht sinnvoll nutzen.
+Das Repository enthält beide Teile:
+
+- `custom_components/familienfreizeit` – **Home-Assistant-Integration** mit Dashboard-Karte und Panel (über HACS installierbar)
+- `backend/`, `deploy/` – **Pi-Backend** (Quellen lesen, Fahrzeiten, Ranking, Datenbank) im Docker-Container auf dem Raspberry Pi
+
+Ohne das Backend lässt sich die Integration nicht sinnvoll nutzen. Architektur und Betrieb: [docs/ARCHITEKTUR.md](docs/ARCHITEKTUR.md), [docs/BETRIEB.md](docs/BETRIEB.md).
 
 ## Installation über HACS
 
@@ -18,9 +21,29 @@ Raspberry Pi** im Heimnetz. Ohne dieses Backend lässt sich die Integration nich
    Backend-URL (lokale IP des Pi, z. B. `http://192.168.x.y:8766`) und Secret aus `deploy/report.py` eintragen.
 
 Neue Versionen erscheinen danach als Update in HACS. Hinweis: HACS funktioniert nur mit **öffentlichen**
-Repositories. Das Repository enthält keine Zugangsdaten, Adressen oder Familiendaten.
+Repositories. Das Repository enthält keine Zugangsdaten, Heimadressen oder Familiendaten; diese liegen nur lokal auf dem Pi.
 
-## Manuelle Installation
+## Pi-Backend aktualisieren
+
+Einmalig auf dem Pi (als normaler Benutzer, ohne `sudo`):
+
+```bash
+git clone https://github.com/bgunner1987/Familienfreizeit- ~/familienfreizeit-repo
+python3 ~/familienfreizeit-repo/deploy/update_pi.py --apply
+```
+
+Danach bei jeder neuen Version nur noch:
+
+```bash
+~/familienfreizeit-repo/deploy/pi_update.sh
+```
+
+Das Skript holt den neuesten Stand, sichert Code und Datenbank, ersetzt nur Programmcode im bestehenden
+Installationsordner `~/familienfreizeit-bedienpaket-v0.4.0`, baut den Container neu und nimmt bei einem
+Fehler alles automatisch zurück. Daten, Secret, `.env` und Compose-Datei bleiben unberührt.
+Erstinstallation und Betrieb: [INSTALLATION.md](INSTALLATION.md), [UPDATE.md](UPDATE.md).
+
+## Manuelle Installation der Integration
 
 Ordner `custom_components/familienfreizeit` nach `/config/custom_components/` kopieren und HA neu starten.
 
@@ -49,7 +72,7 @@ ausgefüllt, zeigt die Detailansicht jedes Vorschlags beide Werte im Vergleich.
 
 ## Versionen
 
-Siehe [CHANGELOG.md](CHANGELOG.md). Das Pi-Backend wird separat aktualisiert (`deploy/update_pi.py`
-bzw. die Copy-Paste-Teile `START_PI_UPDATE_…`); Integration und Backend sollten dieselbe Version haben.
+Siehe [CHANGELOG.md](CHANGELOG.md). Integration (HACS) und Pi-Backend (`pi_update.sh`) sollten dieselbe
+Version haben – nach einem HACS-Update also auch den Pi aktualisieren.
 
 Routingdaten: © OpenStreetMap-Mitwirkende, ODbL. Lizenz: MIT.

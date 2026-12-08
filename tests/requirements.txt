@@ -1,0 +1,6 @@
+pytest>=9,<10
+pytest-asyncio>=1,<2
+voluptuous>=0.15,<1
+osmium>=4,<5
+ruff>=0.17,<1
+mypy>=2,<3

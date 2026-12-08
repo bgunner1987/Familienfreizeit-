@@ -11,6 +11,7 @@
 
 - **Fahrzeug für die Fahrtkosten:** Verbrenner (l/100 km, €/l) oder Elektroauto (kWh/100 km, €/kWh) im Profil unter „Fahrtkosten“. Karten rechnen mit dem gewählten Fahrzeug; sind beide ausgefüllt, zeigt die Detailansicht beide Werte im Vergleich. Ist für das gewählte Fahrzeug nichts eingetragen, wird das andere genommen.
 - **Neue HA-Entität „Fahrzeug“** (Auswahl Verbrenner/Elektroauto) zum schnellen Umschalten, z. B. auf dem Dashboard.
+- **Pi-Update per GitHub:** Repository enthält jetzt auch das Backend; `deploy/pi_update.sh` holt den neuesten Stand und spielt ihn über `update_pi.py` ein. Standardwerte im Code sind neutrale Platzhalter (echte Profildaten nur lokal).
 - **HACS/GitHub:** Integration liegt im Repository `bgunner1987/Familienfreizeit-` mit `hacs.json`; Manifest verweist auf das Repository. Update-Anleitung jetzt `UPDATE.md`.
 
 ## 0.5.0 – 28.11.2026

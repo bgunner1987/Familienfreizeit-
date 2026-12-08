@@ -1,0 +1,19 @@
+{
+  "mode": "SYNTHETIC_DOM_E2E",
+  "checked_at": "2026-11-18T19:20:58.016Z",
+  "checks": [
+    "Fixture HTML → Parser → SQLite → Ranking → echte Karte (3 Angebote)",
+    "Detaildialog mit Quellen, Anfahrt und offenen Preisen",
+    "Kartenaktionen: Favorit, Besuch, Notiz, Sterne ändern/entfernen",
+    "Begleitung wechseln ohne Quellenabruf",
+    "Kompakte Ansicht: Highlight und zwei weitere Tipps",
+    "Admin-Quellenansicht: hinzufügen, pausieren, löschen",
+    "Unberechtigter Quellenzugriff verweigert; Pi-Ausfall sichtbar",
+    "Echter Backendprozess-Neustart: Besuch, Notiz, Favorit und 4 Sterne erhalten"
+  ],
+  "limitations": [
+    "jsdom: kein visueller Browser-/iPhone-Test",
+    "HA-Harness: kein gestarteter HA Core",
+    "OSRM-Antworten synthetisch; keine live gemessenen Fahrzeiten"
+  ]
+}
