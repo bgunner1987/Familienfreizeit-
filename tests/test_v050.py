@@ -343,3 +343,22 @@ def test_dockerfile_ships_every_data_file_the_backend_reads():
     dockerfile = (ROOT / "backend/Dockerfile").read_text()
     for name in ["sources.json", "market_sources.json", "destinations.json"]:
         assert name in dockerfile, name
+
+
+def test_old_or_foreign_stored_profile_never_blocks_startup(state):
+    data = state.preferences().model_dump(mode="json")
+    data["fuel_type"] = "diesel"          # unknown field from another version
+    data["food_eur"] = -5                 # value that no longer validates
+    state.db.execute("UPDATE app_preferences SET data=? WHERE id=1", (json.dumps(data),))
+    state.db.commit()
+    prefs = state.preferences()
+    assert prefs.interests == data["interests"] and prefs.members[2].birth_date.isoformat() == data["members"][2]["birth_date"]
+    assert seeds.apply(state, ROOT / "backend")["destinations"] >= 8
+
+
+def test_seeding_failure_is_logged_not_fatal(state, monkeypatch):
+    monkeypatch.setattr(seeds, "seed_destinations", lambda s, root: (_ for _ in ()).throw(RuntimeError("kaputt")))
+    result = seeds.apply(state, ROOT / "backend")
+    assert result["destinations"] == 0 and result["sources"] >= 10
+    errors = json.loads(state.db.execute("SELECT value FROM app_meta WHERE key='seed_errors'").fetchone()[0])
+    assert errors == {"destinations": "RuntimeError: kaputt"}

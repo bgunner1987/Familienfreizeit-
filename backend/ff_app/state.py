@@ -91,9 +91,11 @@ class State:
         return self.db.execute("SELECT value FROM app_meta WHERE key='instance_id'").fetchone()[0]
 
     def preferences(self):
-        return Preferences.model_validate_json(
-            self.db.execute("SELECT data FROM app_preferences WHERE id=1").fetchone()[0]
-        )
+        raw = self.db.execute("SELECT data FROM app_preferences WHERE id=1").fetchone()[0]
+        try:
+            return Preferences.model_validate_json(raw)
+        except ValueError:
+            return tolerant_preferences(raw)
 
     def save_preferences(self, prefs):
         self._rank_cache.clear()
@@ -457,6 +459,37 @@ class State:
             "origin_label": prefs.origin.label,
             "learning": learned,
         }
+
+
+def tolerant_preferences(raw):
+    """Read a stored profile from an older/other version without crashing.
+
+    Unknown fields are dropped and fields that no longer validate fall back to their
+    defaults; everything else (members, interests, home, weights …) is kept.
+    """
+    import logging
+
+    try:
+        data = json.loads(raw)
+    except ValueError:
+        data = {}
+    if not isinstance(data, dict):
+        data = {}
+    data = {k: v for k, v in data.items() if k in Preferences.model_fields}
+    for _ in range(len(Preferences.model_fields) + 1):
+        try:
+            value = Preferences.model_validate(data)
+            logging.getLogger("familienfreizeit").warning("Profil tolerant gelesen; ungültige Felder auf Standard gesetzt")
+            return value
+        except ValueError as exc:
+            errors = getattr(exc, "errors", lambda: [])()
+            bad = {e["loc"][0] for e in errors if e.get("loc")}
+            if not bad or not bad & set(data):
+                break
+            for key in bad:
+                data.pop(key, None)
+    logging.getLogger("familienfreizeit").error("Gespeichertes Profil unlesbar; Standardprofil verwendet")
+    return Preferences()
 
 
 def default_day(when, now):

@@ -1,5 +1,11 @@
 # Änderungen
 
+## 0.5.3 – 08.12.2026 (nur Pi-Backend)
+
+- **Start robust gegen gespeicherte Daten:** Ein gespeichertes Profil aus einer anderen Version (unbekannte oder nicht mehr gültige Felder) lässt den Dienst nicht mehr abstürzen; nur die betroffenen Felder fallen auf Standard zurück, alles andere bleibt.
+- **Übernahme von Quellen/Zielen kann den Start nicht mehr verhindern;** Fehler werden protokolliert.
+- **Update zeigt bei Fehlstart das Container-Protokoll,** bevor es zurückrollt – so ist die Ursache sofort sichtbar.
+
 ## 0.5.2 – 08.12.2026
 
 - **Behoben:** Das Docker-Image enthielt `destinations.json` nicht – die recherchierten Ausflugsziele wären auch nach einem erfolgreichen Update nicht erschienen.

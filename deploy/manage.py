@@ -144,6 +144,12 @@ def update(root=ROOT):
         compose(["build", "backend"], root)
         compose(["up", "-d", "--no-build", "--wait", "--wait-timeout", "180"], root)
     except subprocess.SubprocessError:
+        print("---- Protokoll des neuen Containers (letzte 60 Zeilen) ----", flush=True)
+        try:
+            compose(["logs", "--no-color", "--tail", "60", "backend"], root)
+        except subprocess.SubprocessError:
+            print("(Protokoll nicht abrufbar)", flush=True)
+        print("---- Ende Protokoll ----", flush=True)
         subprocess.run(["docker", "image", "tag", tag, "familienfreizeit-bedienung:0.4.0"], check=True)
         compose(["up", "-d", "--no-build", "--wait", "--wait-timeout", "120"], root)
         raise ValueError(

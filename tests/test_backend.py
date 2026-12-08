@@ -111,7 +111,7 @@ class BackendTests(unittest.IsolatedAsyncioTestCase):
         code, data = await request(self.app, "GET", "/health")
         self.assertEqual(code, 200)
         self.assertEqual(data["api_version"], 1)
-        self.assertEqual(data["version"], "0.5.2")
+        self.assertEqual(data["version"], "0.5.3")
         self.assertNotIn(SECRET, str(data))
 
     async def test_three_modes_keep_data_and_have_model_routes(self):

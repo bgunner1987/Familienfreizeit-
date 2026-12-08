@@ -104,10 +104,23 @@ def migrate_preferences(s):
 
 
 def apply(s, root):
-    result = {
-        "sources": seed_sources(s, root),
-        "destinations": seed_destinations(s, root),
-        "weights": migrate_preferences(s),
-    }
+    """Run every step independently; a failing step is logged, never fatal for the service."""
+    import logging
+
+    result, errors = {}, {}
+    for name, step in [
+        ("sources", lambda: seed_sources(s, root)),
+        ("destinations", lambda: seed_destinations(s, root)),
+        ("weights", lambda: migrate_preferences(s)),
+    ]:
+        try:
+            result[name] = step()
+            s.db.commit()
+        except Exception as exc:  # noqa: BLE001 - startup must survive unexpected stored data
+            s.db.rollback()
+            result[name] = 0 if name != "weights" else False
+            errors[name] = f"{type(exc).__name__}: {exc}"[:500]
+            logging.getLogger("familienfreizeit").exception("Übernahme '%s' fehlgeschlagen", name)
+    _set_meta(s, "seed_errors", errors)
     s.db.commit()
     return result
