@@ -1,7 +1,7 @@
 {
   "domain": "familienfreizeit",
   "name": "Familienfreizeit",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "codeowners": [
     "@bgunner1987"
   ],

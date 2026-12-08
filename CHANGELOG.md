@@ -1,5 +1,12 @@
 # Änderungen
 
+## 0.5.2 – 08.12.2026
+
+- **Behoben:** Das Docker-Image enthielt `destinations.json` nicht – die recherchierten Ausflugsziele wären auch nach einem erfolgreichen Update nicht erschienen.
+- **Karte erkennt ein veraltetes Pi-Backend** (Version kleiner 0.5) und sagt das deutlich, statt Fragezeichen anzuzeigen. Der Samstag/Sonntag-Umschalter erscheint erst, wenn das Backend ihn unterstützt.
+- **Behoben:** Mit altem Backend stand bei jedem Termin „Uhrzeit offen“, obwohl die Uhrzeit bekannt war.
+- Test prüft jetzt, dass alle Datendateien, die das Backend liest, auch im Docker-Image landen.
+
 ## 0.5.1 – 28.11.2026
 
 - **Fahrzeug für die Fahrtkosten:** Verbrenner (l/100 km, €/l) oder Elektroauto (kWh/100 km, €/kWh) im Profil unter „Fahrtkosten“. Karten rechnen mit dem gewählten Fahrzeug; sind beide ausgefüllt, zeigt die Detailansicht beide Werte im Vergleich. Ist für das gewählte Fahrzeug nichts eingetragen, wird das andere genommen.
