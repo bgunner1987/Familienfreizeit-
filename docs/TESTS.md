@@ -17,3 +17,13 @@ jsdom ist kein grafischer Browser. docs/DOM_TESTNACHWEIS.json und docs/DOM_BELEG
 Die 0.3.4-Referenztests laufen in ihrem eigenen Importpfad. Ein zusätzlicher Test vergleicht jedes mitgelieferte ff_core/ff_probe/ff_select-Python-Modul des neuen Backends bytegenau mit dieser validierten Referenz. Neue App-/Installationsfunktionen werden separat getestet.
 
 Prüfausgaben: docs/TESTNACHWEISE_040/. Zweiteilige Warnung beim vollständigen pytest-Lauf: Drittanbieter-anyio nutzt einen in pytest 10 entfallenden Alias; aiohttp empfiehlt einen typisierten RequestKey. Beide sind dokumentierte Warnungen, keine verschwiegenen Fehlversuche. Eigene Test-HTTP-Handler sind asynchron. Abgebrochene Entwicklungsversuche wurden korrigiert; nur tatsächliche finale Läufe stehen im Abnahmebericht.
+
+## Integration gegen echtes Home Assistant
+
+`tests_ha/` startet die Integration in einem echten Home-Assistant-Core 2026.12.3; nur das Netz zum Pi ist ersetzt. Dafür ist eine zweite Umgebung mit Python 3.14 nötig, weil Home Assistant andere Paketversionen festlegt als das Backend. Beide Testordner nicht in einem Lauf mischen: `tests/` ersetzt die HA-Module durch einfache Nachbauten.
+
+```bash
+python3.14 -m venv .venv-ha
+.venv-ha/bin/python -m pip install -r tests_ha/requirements.txt
+.venv-ha/bin/python -m pytest tests_ha -p no:respx --cov=custom_components.familienfreizeit --cov-report=term-missing
+```

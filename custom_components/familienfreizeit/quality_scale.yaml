@@ -1,0 +1,88 @@
+rules:
+  # Bronze
+  action-setup: done
+  appropriate-polling:
+    status: done
+    comment: Alle zwei Minuten an den eigenen Pi, damit ein laufender Job sichtbar ist.
+  brands:
+    status: done
+    comment: Eigenes Symbol im Ordner brand/.
+  common-modules: done
+  config-flow-test-coverage: done
+  config-flow: done
+  dependency-transparency:
+    status: exempt
+    comment: Keine externen Abhängigkeiten.
+  docs-actions: done
+  docs-conditions:
+    status: exempt
+    comment: Die Integration bietet keine Bedingungen an.
+  docs-high-level-description: done
+  docs-installation-instructions: done
+  docs-removal-instructions: done
+  docs-triggers:
+    status: exempt
+    comment: Die Integration bietet keine Auslöser an.
+  entity-event-setup:
+    status: exempt
+    comment: Die Entitäten abonnieren keine Ereignisse, sie nutzen den Koordinator.
+  entity-unique-id: done
+  has-entity-name: done
+  runtime-data: done
+  test-before-configure: done
+  test-before-setup: done
+  unique-config-entry: done
+
+  # Silver
+  action-exceptions: done
+  config-entry-unloading: done
+  docs-configuration-parameters: done
+  docs-installation-parameters: done
+  entity-unavailable: done
+  integration-owner: done
+  log-when-unavailable:
+    status: done
+    comment: Übernimmt der DataUpdateCoordinator.
+  parallel-updates: done
+  reauthentication-flow: done
+  test-coverage: done
+
+  # Gold
+  devices: done
+  diagnostics: done
+  discovery-update-info:
+    status: exempt
+    comment: Das Backend meldet sich nicht im Netz und kann nicht gefunden werden.
+  discovery:
+    status: exempt
+    comment: Das Backend ist ein eigener Dienst ohne mDNS, SSDP oder ähnliche Kennung.
+  docs-data-update: done
+  docs-examples: done
+  docs-known-limitations: done
+  docs-supported-devices:
+    status: exempt
+    comment: Bindet einen Dienst ein, keine Geräte. Die README nennt die Backend-Version.
+  docs-supported-functions: done
+  docs-troubleshooting: done
+  docs-use-cases: done
+  dynamic-devices:
+    status: exempt
+    comment: Genau ein festes Dienst-Gerät je Eintrag.
+  entity-category: done
+  entity-device-class: done
+  entity-disabled-by-default: done
+  entity-translations: done
+  exception-translations: done
+  icon-translations: done
+  reconfiguration-flow: done
+  repair-issues: done
+  stale-devices:
+    status: exempt
+    comment: Genau ein festes Dienst-Gerät je Eintrag, das mit dem Eintrag verschwindet.
+
+  # Platinum
+  async-dependency:
+    status: exempt
+    comment: Keine externen Abhängigkeiten.
+  inject-websession: done
+  strict-typing: done

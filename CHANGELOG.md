@@ -1,5 +1,28 @@
 # Änderungen
 
+## 0.6.0 – 26.12.2026 (nur Home-Assistant-Integration)
+
+Das Pi-Backend bleibt bei 0.5.3 und muss nicht aktualisiert werden. Braucht **Home Assistant 2026.12.0** oder neuer. Entitäten, Verlauf, Karten und Einstellungen bleiben erhalten.
+
+**Behoben:**
+- Lehnte das Backend Heimzone oder Wetter ab, blieb die ganze Integration ausgefallen. Jetzt fehlt nur diese Zusatzinfo, die Vorschläge laden trotzdem.
+- Nach einem HA-Neustart konnten Heimzone und Prognose bis zu sechs Stunden fehlen, weil Zone oder Wetter-Entität noch nicht geladen waren.
+- Die Wetter-Entität ließ sich in den Optionen nicht mehr abwählen.
+- „Begleitung“ sprang nach dem Umschalten kurz auf den alten Wert zurück.
+- Fehler beim Umstellen des Fahrzeugs erscheinen als verständliche Meldung statt nur im Protokoll; unerwartete Antworten des Backends ebenso.
+
+**Neu:**
+- **Neu konfigurieren:** Adresse und Secret ändern oder einen neu installierten Pi übernehmen, ohne Entitäten und Verlauf zu verlieren.
+- Home Assistant fragt von selbst nach, wenn das Service-Secret nicht mehr stimmt, und meldet ein zu altes Backend unter „Reparaturen“.
+- Das Panel ist auch da, wenn der Pi beim HA-Start offline ist, und verschwindet beim Deaktivieren der Integration.
+- Namen und Meldungen auf Deutsch und Englisch, eigene Symbole und ein eigenes Logo.
+
+**Geändert:**
+- Adresse und Secret stehen nicht mehr in den Optionen, sondern unter „Neu konfigurieren“. Bestehende Einträge werden automatisch umgestellt.
+- Die Karte vergleicht das Backend mit der Mindestversion 0.5.0 statt mit ihrer eigenen Version.
+- Der Sensor „KI-Status“ ist in neuen Installationen zunächst deaktiviert.
+- Die Integration erfüllt alle zutreffenden Regeln der Qualitätsstufe Platin von Home Assistant (`quality_scale.yaml`, Selbsteinschätzung).
+
 ## 0.5.3 – 08.12.2026 (nur Pi-Backend)
 
 - **Start robust gegen gespeicherte Daten:** Ein gespeichertes Profil aus einer anderen Version (unbekannte oder nicht mehr gültige Felder) lässt den Dienst nicht mehr abstürzen; nur die betroffenen Felder fallen auf Standard zurück, alles andere bleibt.

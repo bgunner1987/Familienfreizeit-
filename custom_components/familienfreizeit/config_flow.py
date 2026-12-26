@@ -63,6 +63,23 @@ RECONFIGURE_SCHEMA = probatio.Schema(
 REAUTH_SCHEMA = probatio.Schema({probatio.Required(CONF_SECRET): SECRET_SELECTOR})
 
 
+class FamilienfreizeitOptionsFlow(OptionsFlowWithReload):
+    """Change what is sent to the backend; the connection is not part of this."""
+
+    async def async_step_init(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Show and save the options."""
+        if user_input is not None:
+            return self.async_create_entry(data=user_input)
+        return self.async_show_form(
+            step_id="init",
+            data_schema=self.add_suggested_values_to_schema(
+                OPTIONS_SCHEMA, self.config_entry.options
+            ),
+        )
+
+
 class FamilienfreizeitConfigFlow(ConfigFlow, domain=DOMAIN):
     """Connect to a backend; the entry belongs to the instance ID of its database."""
 
@@ -186,20 +203,3 @@ class FamilienfreizeitConfigFlow(ConfigFlow, domain=DOMAIN):
     ) -> FamilienfreizeitOptionsFlow:
         """Return the options flow."""
         return FamilienfreizeitOptionsFlow()
-
-
-class FamilienfreizeitOptionsFlow(OptionsFlowWithReload):
-    """Change what is sent to the backend; the connection is not part of this."""
-
-    async def async_step_init(
-        self, user_input: dict[str, Any] | None = None
-    ) -> ConfigFlowResult:
-        """Show and save the options."""
-        if user_input is not None:
-            return self.async_create_entry(data=user_input)
-        return self.async_show_form(
-            step_id="init",
-            data_schema=self.add_suggested_values_to_schema(
-                OPTIONS_SCHEMA, self.config_entry.options
-            ),
-        )
