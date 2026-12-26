@@ -1,0 +1,3 @@
+# Eigene Umgebung mit Python 3.14; nicht zusammen mit tests/requirements.txt installieren.
+pytest-homeassistant==2026.12.3
+pytest-cov

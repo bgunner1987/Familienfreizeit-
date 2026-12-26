@@ -1,45 +1,155 @@
 {
   "title": "Familienfreizeit",
   "config": {
-    "step": {
-      "user": {
-        "title": "Connect Familienfreizeit",
-        "description": "No external API keys. The secret is created during Pi installation.",
-        "data": {
-          "backend_url": "Pi backend URL",
-          "service_secret": "Local service secret (leave empty in options to keep)",
-          "home_zone": "Home zone",
-          "weather_entity": "Optional weather entity",
-          "mode": "Family mode"
-        }
-      }
+    "abort": {
+      "already_configured": "This backend is already set up."
     },
     "error": {
-      "cannot_connect": "Cannot connect to the Pi backend.",
-      "invalid_auth": "Invalid service secret.",
-      "invalid_config": "Invalid configuration or API version."
+      "cannot_connect": "Can't connect to the Pi backend. Check the address, the port and whether the backend is running.",
+      "invalid_auth": "The service secret is wrong.",
+      "invalid_config": "The backend answered, but not with the expected API version. Update the Pi backend.",
+      "invalid_url": "Enter the local IP address of the Pi with http:// or https://, not a host name."
     },
-    "abort": {
-      "already_configured": "Already configured."
+    "step": {
+      "reauth_confirm": {
+        "data": {
+          "service_secret": "Service secret"
+        },
+        "data_description": {
+          "service_secret": "Created during the installation on the Pi. `cat secrets/service_secret` in the installation folder shows it."
+        },
+        "description": "The backend at {url} refuses the saved service secret.",
+        "title": "New service secret"
+      },
+      "reconfigure": {
+        "data": {
+          "backend_url": "Backend URL",
+          "service_secret": "Service secret"
+        },
+        "data_description": {
+          "backend_url": "Local IP address and port of the Pi, like `http://192.168.1.20:8766`. The installer and `deploy/report.py` print it.",
+          "service_secret": "Leave empty to keep the current secret. After a new installation of the Pi, enter the new one."
+        },
+        "description": "A newly installed Pi can take over this entry. Entities and their history stay.",
+        "title": "Change the connection"
+      },
+      "user": {
+        "data": {
+          "backend_url": "Backend URL",
+          "service_secret": "Service secret",
+          "home_zone": "Home zone",
+          "weather_entity": "Weather entity",
+          "mode": "Company"
+        },
+        "data_description": {
+          "backend_url": "Local IP address and port of the Pi, like `http://192.168.1.20:8766`. The installer and `deploy/report.py` print it.",
+          "service_secret": "Created during the installation on the Pi. `cat secrets/service_secret` in the installation folder shows it.",
+          "home_zone": "Starting point for travel times. Its coordinates are sent to your own backend only.",
+          "weather_entity": "Optional. The daily forecast of this entity rates indoor and outdoor offers.",
+          "mode": "Who usually comes along. The select entity changes it until the next restart."
+        },
+        "description": "Connects Home Assistant to your own Familienfreizeit backend on the Raspberry Pi. No external API key is needed.",
+        "title": "Connect Familienfreizeit"
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "refresh": {
+        "name": "Check again"
+      }
+    },
+    "select": {
+      "mode": {
+        "name": "Company"
+      },
+      "vehicle": {
+        "name": "Vehicle"
+      }
+    },
+    "sensor": {
+      "ai": {
+        "name": "AI status"
+      },
+      "status": {
+        "name": "Status",
+        "state_attributes": {
+          "entry_id": {
+            "name": "Entry ID"
+          },
+          "quellenfehler": {
+            "name": "Source errors"
+          },
+          "vorschlaege": {
+            "name": "Suggestions"
+          }
+        }
+      },
+      "updated": {
+        "name": "Last publication"
+      }
+    }
+  },
+  "exceptions": {
+    "admin_required": {
+      "message": "Only administrators can start a new check."
+    },
+    "backend_error": {
+      "message": "The Pi backend reported an error: {error}"
+    },
+    "backend_unreachable": {
+      "message": "The Pi backend can't be reached."
+    },
+    "invalid_auth": {
+      "message": "The Pi backend refuses the service secret."
+    },
+    "not_loaded": {
+      "message": "Familienfreizeit is not set up, or the Pi backend is offline."
+    }
+  },
+  "issues": {
+    "outdated_backend": {
+      "description": "The backend runs version {version}. The card needs at least {minimum}: with an older version, the separate suggestions for Saturday and Sunday and offers that last several days are missing.\n\nRun `~/familienfreizeit-repo/deploy/pi_update.sh` on the Pi. This message goes away by itself afterwards.",
+      "title": "Update the Pi backend"
     }
   },
   "options": {
     "step": {
       "init": {
-        "title": "Connection and context",
         "data": {
-          "backend_url": "Pi backend URL",
-          "service_secret": "Local service secret (leave empty in options to keep)",
           "home_zone": "Home zone",
-          "weather_entity": "Optional weather entity",
-          "mode": "Family mode"
-        }
+          "weather_entity": "Weather entity",
+          "mode": "Company"
+        },
+        "data_description": {
+          "home_zone": "Starting point for travel times. Its coordinates are sent to your own backend only.",
+          "weather_entity": "Optional. The daily forecast of this entity rates indoor and outdoor offers.",
+          "mode": "Who usually comes along. The select entity changes it until the next restart."
+        },
+        "description": "The integration reloads after you save. To change the address or the secret, use Reconfigure.",
+        "title": "Home, weather and company"
       }
-    },
-    "error": {
-      "cannot_connect": "Cannot connect to the Pi backend.",
-      "invalid_auth": "Invalid service secret.",
-      "invalid_config": "Invalid configuration or API version."
+    }
+  },
+  "selector": {
+    "mode": {
+      "options": {
+        "adults": "Without child",
+        "flexible": "Flexible",
+        "with_child": "With child"
+      }
+    }
+  },
+  "services": {
+    "refresh": {
+      "description": "Lets the backend read all sources again. Users need admin rights; automations can always use it.",
+      "fields": {
+        "entry_id": {
+          "description": "Only needed with several backends. Without it, the first one is used.",
+          "name": "Backend"
+        }
+      },
+      "name": "Check again"
     }
   }
 }

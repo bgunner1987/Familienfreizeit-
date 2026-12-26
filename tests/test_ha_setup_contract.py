@@ -1,14 +1,28 @@
 """Exercises actual setup/config-flow/coordinator functions against a documented HA contract stub.
-HA Core 2026.11 requires Python >=3.14.2; Work has Python 3.12, so this is not Core validation.
+This runs without Home Assistant installed. The tests against the real Core are in tests_ha/.
 """
 
 import asyncio
+from datetime import UTC, datetime
 import importlib
 import importlib.util
 import sys
 import types
 from unittest.mock import AsyncMock
 from .conftest import ROOT
+
+PLATFORM = types.SimpleNamespace(BUTTON="button", SELECT="select", SENSOR="sensor")
+STATE = types.SimpleNamespace(NOT_LOADED="not_loaded", SETUP_IN_PROGRESS="setup_in_progress")
+
+
+class HassKey(str):
+    def __class_getitem__(cls, item):
+        return cls
+
+
+class Registry:
+    def async_get_device(self, **kw):
+        return None
 
 
 def module(monkeypatch, name, **values):
@@ -19,8 +33,12 @@ def module(monkeypatch, name, **values):
 
 
 class DUC:
-    def __init__(self, hass, *args, **kwargs):
+    def __class_getitem__(cls, item):
+        return cls
+
+    def __init__(self, hass, *args, config_entry=None, **kwargs):
         self.hass = hass
+        self.config_entry = config_entry
         self.data = None
         self.last_update_success = False
 
@@ -31,8 +49,17 @@ class DUC:
         except Exception:
             self.last_update_success = False
 
+    async def async_config_entry_first_refresh(self):
+        self.data = await self._async_update_data()
+        self.last_update_success = True
+
     async def async_request_refresh(self):
         await self.async_refresh()
+
+
+class Generic:
+    def __class_getitem__(cls, item):
+        return cls
 
 
 def setup_stubs(monkeypatch):
@@ -43,6 +70,8 @@ def setup_stubs(monkeypatch):
         monkeypatch,
         "homeassistant.components.frontend",
         add_extra_js_url=lambda h, url: h.assets.append(url),
+        remove_extra_js_url=lambda h, url: h.assets.remove(url),
+        async_panel_exists=lambda h, p: False,
         async_remove_panel=lambda h, p: h.removed.append(p),
     )
     panel = module(monkeypatch, "homeassistant.components.panel_custom", async_register_panel=AsyncMock())
@@ -52,17 +81,44 @@ def setup_stubs(monkeypatch):
         async_register_command=lambda h, c: h.commands.append(c),
         websocket_command=lambda s: lambda f: f,
         async_response=lambda f: f,
+        ActiveConnection=object,
     )
     module(monkeypatch, "homeassistant.components.http", StaticPathConfig=lambda *a, **kw: (a, kw))
     module(monkeypatch, "homeassistant.helpers.aiohttp_client", async_get_clientsession=lambda h: None)
-    module(monkeypatch, "homeassistant.exceptions", HomeAssistantError=RuntimeError)
+    module(
+        monkeypatch,
+        "homeassistant.exceptions",
+        HomeAssistantError=RuntimeError,
+        ServiceValidationError=RuntimeError,
+        ConfigEntryAuthFailed=RuntimeError,
+    )
+    module(monkeypatch, "homeassistant.const", Platform=PLATFORM, STATE_UNAVAILABLE="unavailable")
+    module(monkeypatch, "homeassistant.helpers.typing", ConfigType=dict)
+    module(monkeypatch, "homeassistant.helpers.config_validation", config_entry_only_config_schema=lambda d: None)
+    module(monkeypatch, "homeassistant.helpers.device_registry", async_get=lambda h: Registry())
+    module(
+        monkeypatch,
+        "homeassistant.helpers.issue_registry",
+        IssueSeverity=types.SimpleNamespace(WARNING="warning"),
+        async_create_issue=lambda *a, **kw: None,
+        async_delete_issue=lambda *a: None,
+    )
+    module(
+        monkeypatch,
+        "homeassistant.helpers.service",
+        async_register_admin_service=lambda h, *a, **kw: h.services.async_register(*a, **kw),
+    )
+    module(monkeypatch, "homeassistant.util").__path__ = []
+    module(monkeypatch, "homeassistant.util.dt", utcnow=lambda: datetime.now(UTC))
+    module(monkeypatch, "homeassistant.util.hass_dict", HassKey=HassKey)
     module(
         monkeypatch,
         "homeassistant.helpers.update_coordinator",
         DataUpdateCoordinator=DUC,
         UpdateFailed=type("UpdateFailed", (Exception,), {}),
+        UpdateFailedUnreachable=type("UpdateFailedUnreachable", (Exception,), {}),
     )
-    module(monkeypatch, "homeassistant.core", callback=lambda f: f)
+    module(monkeypatch, "homeassistant.core", callback=lambda f: f, HomeAssistant=object, ServiceCall=object)
 
     class Selector:
         def __init__(self, *a, **k):
@@ -76,9 +132,11 @@ def setup_stubs(monkeypatch):
         "homeassistant.helpers.selector",
         TextSelector=Selector,
         TextSelectorConfig=Selector,
-        TextSelectorType=types.SimpleNamespace(PASSWORD="password"),
+        TextSelectorType=types.SimpleNamespace(PASSWORD="password", URL="url"),
         EntitySelector=Selector,
         EntitySelectorConfig=Selector,
+        SelectSelector=Selector,
+        SelectSelectorConfig=Selector,
     )
 
     class Flow:
@@ -91,13 +149,30 @@ def setup_stubs(monkeypatch):
         def async_create_entry(self, **kw):
             return {"type": "create_entry", **kw}
 
-        async def async_set_unique_id(self, uid):
-            self.uid = uid
+        def add_suggested_values_to_schema(self, schema, values):
+            return schema
+
+        async def async_set_unique_id(self, uid, **kw):
+            self.uid = self.unique_id = uid
+
+        def _get_reconfigure_entry(self):
+            return self.entry
+
+        def async_update_reload_and_abort(self, entry, **kw):
+            return {"type": "abort", **kw}
 
         def _abort_if_unique_id_configured(self):
             pass
 
-    module(monkeypatch, "homeassistant.config_entries", ConfigFlow=Flow, OptionsFlow=Flow)
+    module(
+        monkeypatch,
+        "homeassistant.config_entries",
+        ConfigEntry=Generic,
+        ConfigEntryState=STATE,
+        ConfigFlow=Flow,
+        ConfigFlowResult=dict,
+        OptionsFlowWithReload=Flow,
+    )
     pkg = types.ModuleType("custom_components")
     pkg.__path__ = [str(ROOT / "custom_components")]
     monkeypatch.setitem(sys.modules, "custom_components", pkg)
@@ -141,9 +216,9 @@ class Hass:
         self.states = types.SimpleNamespace(get=lambda name: None)
         self.config_entries = types.SimpleNamespace(
             async_forward_entry_setups=AsyncMock(),
-            async_unload_platforms=AsyncMock(return_value=True),
-            async_reload=AsyncMock(),
+            async_unload_platforms_or_raise=AsyncMock(),
         )
+        self.loop = types.SimpleNamespace(call_soon=lambda fn: fn())
         self.tasks = []
 
     def async_create_task(self, coro):
@@ -160,12 +235,12 @@ class Entry:
         "home_zone": "zone.home",
     }
     options = {}
+    unique_id = "test-instance"
+    state = STATE.SETUP_IN_PROGRESS
 
-    def async_on_unload(self, fn):
-        pass
-
-    def add_update_listener(self, fn):
-        return fn
+    def async_on_state_change(self, fn):
+        self.listener = fn
+        return lambda: None
 
 
 async def test_setup_registers_versioned_local_assets_panel_and_services(monkeypatch):
@@ -178,19 +253,23 @@ async def test_setup_registers_versioned_local_assets_panel_and_services(monkeyp
     monkeypatch.setattr(client.Client, "request", request)
     hass = Hass()
     entry = Entry()
-    assert await integration.async_setup_entry(hass, entry)
-    assert hass.assets == ["/familienfreizeit-static/familienfreizeit.js?v=0.5.2"]
+    assert await integration.async_setup(hass, {})
+    await integration.async_setup_entry(hass, entry)
+    assert hass.assets == ["/familienfreizeit-static/familienfreizeit.js?v=0.6.0"]
     assert hass.http.async_register_static_paths.await_count == 1
     assert panel.async_register_panel.call_args.kwargs["config"]["entry_id"] == "harness-entry"
     assert ("familienfreizeit", "refresh") in hass.services.registered
-    assert hass.config_entries.async_forward_entry_setups.call_args.args[1] == ["sensor", "button", "select"]
+    assert hass.config_entries.async_forward_entry_setups.call_args.args[1] == ["button", "select", "sensor"]
     for t in hass.tasks:
         await t
-    assert await integration.async_unload_entry(hass, entry)
-    assert hass.removed == ["familienfreizeit"] and not hass.services.registered
+    await integration.async_unload_entry(hass, entry)
+    entry.state = STATE.NOT_LOADED
+    entry.listener()
+    # The action stays registered: it reports a missing entry itself.
+    assert hass.removed == ["familienfreizeit"] and not hass.assets and len(hass.services.registered) == 1
 
 
-async def test_config_flow_success_auth_error_options_keep_secret(monkeypatch):
+async def test_config_flow_success_auth_error_reconfigure_keeps_secret(monkeypatch):
     setup_stubs(monkeypatch)
     flowmod = importlib.import_module("custom_components.familienfreizeit.config_flow")
 
@@ -210,8 +289,10 @@ async def test_config_flow_success_auth_error_options_keep_secret(monkeypatch):
     result = await flow.async_step_user(dict(Entry.data))
     assert result["errors"]["base"] == "invalid_auth"
     monkeypatch.setattr(flowmod.Client, "request", request)
+    # The connection moved from the options to the reconfigure flow.
+    flow.entry = Entry()
+    result = await flow.async_step_reconfigure({**Entry.data, "service_secret": ""})
+    assert result["data_updates"]["service_secret"] == Entry.data["service_secret"]
     options = flowmod.FamilienfreizeitOptionsFlow()
-    options.hass = Hass()
-    options.config_entry = Entry()
-    result = await options.async_step_init({**Entry.data, "service_secret": ""})
-    assert result["data"]["service_secret"] == Entry.data["service_secret"]
+    result = await options.async_step_init({"home_zone": "zone.home", "mode": "adults"})
+    assert result["data"]["mode"] == "adults"

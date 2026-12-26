@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 component = ROOT / "custom_components/familienfreizeit"
 manifest = json.loads((component / "manifest.json").read_text())
-assert manifest["version"] == "0.5.2" and manifest["config_flow"] is True
+assert manifest["version"] == "0.6.0" and manifest["config_flow"] is True
 for path in (
     list((ROOT / "backend").rglob("*.py")) + list(component.rglob("*.py")) + list((ROOT / "deploy").glob("*.py"))
 ):

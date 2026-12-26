@@ -59,8 +59,8 @@ async def test_real_bridge_routes_without_exposing_secret():
 def test_manifest_translation_asset_validation():
     root = ROOT / "custom_components/familienfreizeit"
     m = json.loads((root / "manifest.json").read_text())
-    assert m["domain"] == "familienfreizeit" and m["config_flow"] is True and m["version"] == "0.5.2"
-    assert not m.get("issue_tracker") and not m["requirements"]
+    assert m["domain"] == "familienfreizeit" and m["config_flow"] is True and m["version"] == "0.6.0"
+    assert m["issue_tracker"] == m["documentation"] + "/issues" and not m["requirements"]
     assert (root / "frontend/familienfreizeit.js").stat().st_size > 10000
     for language in ["de", "en"]:
         tr = json.loads((root / "translations" / f"{language}.json").read_text())

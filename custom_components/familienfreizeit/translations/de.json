@@ -1,45 +1,155 @@
 {
   "title": "Familienfreizeit",
   "config": {
-    "step": {
-      "user": {
-        "title": "Familienfreizeit verbinden",
-        "description": "Keine externen API-Schlüssel. Das Secret entsteht lokal bei der Pi-Installation.",
-        "data": {
-          "backend_url": "Pi-Backend-URL",
-          "service_secret": "Lokales Service-Secret (in Optionen leer = behalten)",
-          "home_zone": "Heimzone",
-          "weather_entity": "Wetter-Entity (optional, z. B. weather.zuhause)",
-          "mode": "Begleitung"
-        }
-      }
-    },
-    "error": {
-      "cannot_connect": "Pi-Backend nicht erreichbar. URL und Port prüfen.",
-      "invalid_auth": "Service-Secret ungültig.",
-      "invalid_config": "Konfiguration oder API-Version ungültig."
-    },
     "abort": {
       "already_configured": "Dieses Backend ist bereits eingerichtet."
+    },
+    "error": {
+      "cannot_connect": "Pi-Backend nicht erreichbar. Adresse und Port prüfen, und ob das Backend läuft.",
+      "invalid_auth": "Das Service-Secret ist falsch.",
+      "invalid_config": "Das Backend antwortet, aber nicht mit der erwarteten API-Version. Bitte das Pi-Backend aktualisieren.",
+      "invalid_url": "Bitte die lokale IP-Adresse des Pi mit http:// oder https:// eintragen, keinen Hostnamen."
+    },
+    "step": {
+      "reauth_confirm": {
+        "data": {
+          "service_secret": "Service-Secret"
+        },
+        "data_description": {
+          "service_secret": "Entsteht bei der Installation auf dem Pi. `cat secrets/service_secret` im Installationsordner zeigt es an."
+        },
+        "description": "Das Backend unter {url} lehnt das gespeicherte Service-Secret ab.",
+        "title": "Neues Service-Secret"
+      },
+      "reconfigure": {
+        "data": {
+          "backend_url": "Backend-URL",
+          "service_secret": "Service-Secret"
+        },
+        "data_description": {
+          "backend_url": "Lokale IP-Adresse und Port des Pi, z. B. `http://192.168.1.20:8766`. Installer und `deploy/report.py` geben sie aus.",
+          "service_secret": "Leer lassen, um das bisherige Secret zu behalten. Nach einer Neuinstallation des Pi das neue eintragen."
+        },
+        "description": "Ein neu installierter Pi kann diesen Eintrag übernehmen. Entitäten und ihr Verlauf bleiben erhalten.",
+        "title": "Verbindung ändern"
+      },
+      "user": {
+        "data": {
+          "backend_url": "Backend-URL",
+          "service_secret": "Service-Secret",
+          "home_zone": "Heimzone",
+          "weather_entity": "Wetter-Entität",
+          "mode": "Begleitung"
+        },
+        "data_description": {
+          "backend_url": "Lokale IP-Adresse und Port des Pi, z. B. `http://192.168.1.20:8766`. Installer und `deploy/report.py` geben sie aus.",
+          "service_secret": "Entsteht bei der Installation auf dem Pi. `cat secrets/service_secret` im Installationsordner zeigt es an.",
+          "home_zone": "Startpunkt für die Fahrzeiten. Ihre Koordinaten gehen nur an dein eigenes Backend.",
+          "weather_entity": "Optional. Die Tagesprognose dieser Entität bewertet Angebote für drinnen und draußen.",
+          "mode": "Wer normalerweise mitkommt. Die Auswahl-Entität ändert es bis zum nächsten Neustart."
+        },
+        "description": "Verbindet Home Assistant mit deinem eigenen Familienfreizeit-Backend auf dem Raspberry Pi. Es ist kein externer API-Schlüssel nötig.",
+        "title": "Familienfreizeit verbinden"
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "refresh": {
+        "name": "Neu prüfen"
+      }
+    },
+    "select": {
+      "mode": {
+        "name": "Begleitung"
+      },
+      "vehicle": {
+        "name": "Fahrzeug"
+      }
+    },
+    "sensor": {
+      "ai": {
+        "name": "KI-Status"
+      },
+      "status": {
+        "name": "Status",
+        "state_attributes": {
+          "entry_id": {
+            "name": "Eintrags-ID"
+          },
+          "quellenfehler": {
+            "name": "Quellenfehler"
+          },
+          "vorschlaege": {
+            "name": "Vorschläge"
+          }
+        }
+      },
+      "updated": {
+        "name": "Letzte Veröffentlichung"
+      }
+    }
+  },
+  "exceptions": {
+    "admin_required": {
+      "message": "Nur Administratoren können neu prüfen lassen."
+    },
+    "backend_error": {
+      "message": "Das Pi-Backend meldet einen Fehler: {error}"
+    },
+    "backend_unreachable": {
+      "message": "Das Pi-Backend ist nicht erreichbar."
+    },
+    "invalid_auth": {
+      "message": "Das Pi-Backend lehnt das Service-Secret ab."
+    },
+    "not_loaded": {
+      "message": "Familienfreizeit ist nicht eingerichtet oder das Pi-Backend ist offline."
+    }
+  },
+  "issues": {
+    "outdated_backend": {
+      "description": "Auf dem Pi läuft Version {version}. Die Karte braucht mindestens {minimum}: Mit einer älteren Version fehlen die getrennten Vorschläge für Samstag und Sonntag und mehrtägige Angebote.\n\nAuf dem Pi `~/familienfreizeit-repo/deploy/pi_update.sh` ausführen. Dieser Hinweis verschwindet danach von selbst.",
+      "title": "Pi-Backend aktualisieren"
     }
   },
   "options": {
     "step": {
       "init": {
-        "title": "Verbindung und Kontext",
         "data": {
-          "backend_url": "Pi-Backend-URL",
-          "service_secret": "Lokales Service-Secret (in Optionen leer = behalten)",
           "home_zone": "Heimzone",
-          "weather_entity": "Wetter-Entity (optional, z. B. weather.zuhause)",
+          "weather_entity": "Wetter-Entität",
           "mode": "Begleitung"
-        }
+        },
+        "data_description": {
+          "home_zone": "Startpunkt für die Fahrzeiten. Ihre Koordinaten gehen nur an dein eigenes Backend.",
+          "weather_entity": "Optional. Die Tagesprognose dieser Entität bewertet Angebote für drinnen und draußen.",
+          "mode": "Wer normalerweise mitkommt. Die Auswahl-Entität ändert es bis zum nächsten Neustart."
+        },
+        "description": "Nach dem Speichern lädt die Integration neu. Adresse und Secret änderst du über „Neu konfigurieren“.",
+        "title": "Heimzone, Wetter und Begleitung"
       }
-    },
-    "error": {
-      "cannot_connect": "Pi-Backend nicht erreichbar. URL und Port prüfen.",
-      "invalid_auth": "Service-Secret ungültig.",
-      "invalid_config": "Konfiguration oder API-Version ungültig."
+    }
+  },
+  "selector": {
+    "mode": {
+      "options": {
+        "adults": "Ohne Kind",
+        "flexible": "Flexibel",
+        "with_child": "Mit Kind"
+      }
+    }
+  },
+  "services": {
+    "refresh": {
+      "description": "Lässt das Backend alle Quellen neu lesen. Benutzer brauchen Adminrechte; Automationen dürfen es immer.",
+      "fields": {
+        "entry_id": {
+          "description": "Nur bei mehreren Backends nötig. Ohne Angabe wird das erste verwendet.",
+          "name": "Backend"
+        }
+      },
+      "name": "Neu prüfen"
     }
   }
 }

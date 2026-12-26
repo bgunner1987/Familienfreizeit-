@@ -1,55 +1,81 @@
+"""Selects for the family mode and the vehicle of the trip costs."""
+
+from typing import override
+
 from homeassistant.components.select import SelectEntity
-from .const import DOMAIN
+from homeassistant.const import EntityCategory
+from homeassistant.core import HomeAssistant
+from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
+
+from .coordinator import Coordinator, FamilienfreizeitConfigEntry
 from .entity import FFEntity
 
+PARALLEL_UPDATES = 1
+
+# The options are used in automations and dashboards, so they stay as they are.
 MODES = {"Mit Kind": "with_child", "Ohne Kind": "adults", "Flexibel": "flexible"}
 VEHICLES = {"Verbrenner": "combustion", "Elektroauto": "electric"}
 
 
-async def async_setup_entry(hass, entry, async_add_entities):
-    coordinator = hass.data[DOMAIN][entry.entry_id]
+def _label(options: dict[str, str], value: str) -> str | None:
+    """Return the option shown for a value of the backend."""
+    return next((label for label, key in options.items() if key == value), None)
+
+
+async def async_setup_entry(
+    hass: HomeAssistant,
+    entry: FamilienfreizeitConfigEntry,
+    async_add_entities: AddConfigEntryEntitiesCallback,
+) -> None:
+    """Add both selects."""
+    coordinator = entry.runtime_data
     async_add_entities([ModeSelect(coordinator), VehicleSelect(coordinator)])
 
 
 class ModeSelect(FFEntity, SelectEntity):
-    _attr_name = "Begleitung"
-    _attr_options = list(MODES)
-    _attr_icon = "mdi:account-group"
+    """Who comes along; selects which suggestions the status sensor counts."""
 
-    def __init__(self, coordinator):
+    _attr_options = list(MODES)
+
+    def __init__(self, coordinator: Coordinator) -> None:
+        """Set the key of the entity."""
         super().__init__(coordinator, "mode")
 
     @property
-    def current_option(self):
-        return next((k for k, v in MODES.items() if v == self.coordinator.mode), "Mit Kind")
+    @override
+    def current_option(self) -> str | None:
+        """Return the family mode."""
+        return _label(MODES, self.coordinator.mode)
 
-    async def async_select_option(self, option):
+    @override
+    async def async_select_option(self, option: str) -> None:
+        """Change the mode until the next restart, and load the suggestions for it."""
         self.coordinator.mode = MODES[option]
+        # The refresh can be delayed for some seconds; don't jump back until then.
+        self.async_write_ha_state()
         await self.coordinator.async_request_refresh()
 
 
 class VehicleSelect(FFEntity, SelectEntity):
     """Which car the trip costs are calculated for (stored in the backend profile)."""
 
-    _attr_name = "Fahrzeug"
+    _attr_entity_category = EntityCategory.CONFIG
     _attr_options = list(VEHICLES)
 
-    def __init__(self, coordinator):
+    def __init__(self, coordinator: Coordinator) -> None:
+        """Set the key of the entity."""
         super().__init__(coordinator, "vehicle")
 
     @property
-    def icon(self):
-        return "mdi:car-electric" if self._value() == "electric" else "mdi:car"
+    @override
+    def current_option(self) -> str | None:
+        """Return the vehicle; backends before 0.5.1 only know the first one."""
+        return _label(VEHICLES, self.coordinator.data.get("vehicle", "combustion"))
 
-    def _value(self):
-        return (self.coordinator.data or {}).get("vehicle", "combustion")
-
-    @property
-    def current_option(self):
-        return next((k for k, v in VEHICLES.items() if v == self._value()), "Verbrenner")
-
-    async def async_select_option(self, option):
-        prefs = await self.coordinator.client.request("GET", "/preferences")
+    @override
+    async def async_select_option(self, option: str) -> None:
+        """Change the vehicle in the profile, which can only be saved as a whole."""
+        prefs = await self.coordinator.async_command("GET", "/preferences")
         prefs["vehicle"] = VEHICLES[option]
-        await self.coordinator.client.request("PUT", "/preferences", prefs)
+        await self.coordinator.async_command("PUT", "/preferences", prefs)
         await self.coordinator.async_request_refresh()

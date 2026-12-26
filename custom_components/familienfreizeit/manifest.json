@@ -1,20 +1,16 @@
 {
   "domain": "familienfreizeit",
   "name": "Familienfreizeit",
-  "version": "0.5.2",
-  "codeowners": [
-    "@bgunner1987"
-  ],
+  "categories": ["local_services"],
+  "codeowners": ["@bgunner1987"],
   "config_flow": true,
-  "dependencies": [
-    "http",
-    "frontend",
-    "panel_custom",
-    "websocket_api"
-  ],
+  "connectivity": ["network"],
+  "dependencies": ["frontend", "http", "panel_custom", "websocket_api"],
   "documentation": "https://github.com/bgunner1987/Familienfreizeit-",
   "integration_type": "service",
   "iot_class": "local_polling",
   "issue_tracker": "https://github.com/bgunner1987/Familienfreizeit-/issues",
-  "requirements": []
+  "quality_scale": "platinum",
+  "requirements": [],
+  "version": "0.6.0"
 }

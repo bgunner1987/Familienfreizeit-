@@ -1,5 +1,7 @@
-/* Familienfreizeit 0.5.2 — native Web Components, no CDN or build-time dependency. */
-const VERSION = "0.5.2";
+/* Familienfreizeit 0.6.0 — native Web Components, no CDN or build-time dependency. */
+const VERSION = "0.6.0";
+// Same as MIN_BACKEND_VERSION in const.py; card and backend are versioned separately.
+const MIN_BACKEND = "0.5.0";
 const DAYNAMES = {sat:"Samstag", sun:"Sonntag"};
 const short = v => { if (!v) return ""; const d=new Date(v.length===10?v+"T12:00:00":v); return Number.isNaN(+d)?"":new Intl.DateTimeFormat("de-DE",{weekday:"short",day:"2-digit",month:"2-digit",timeZone:"Europe/Berlin"}).format(d); };
 const mins = s => Math.ceil(Number(s)/60);
@@ -35,7 +37,7 @@ class FamilienfreizeitCard extends HTMLElement {
   async loadSources(){try{const r=await this.api("GET","/sources");this.sources=r.sources;this.render();}catch(e){this.error=e.message;this.render();}}
   async loadPrefs(){try{this.prefs=await this.api("GET","/preferences");this.render();}catch(e){this.error=e.message;this.render();}}
   dateLabel(item){if(!item.start)return item.kind==="event"?"Termin prüfen":"Ausflugsziel · Öffnung prüfen";const d=short(item.start);if(item.kind!=="event"){const t=item.times?.[0];if(item.access==="open_access")return d+" · frei zugänglich, am besten "+(t?time(t.start)+"–"+time(t.end):"tagsüber");return d+(t?.confirmed&&t.end?" · geöffnet "+time(t.start)+"–"+time(t.end):" · Öffnung prüfen");}if(item.from_period)return d+" · mehrtägig, Öffnungszeit prüfen";const times=item.times?item.times.filter(t=>t.confirmed).map(t=>time(t.start)):(item.all_day?[]:[time(item.start)]);return d+(item.all_day||!times.length?" · Uhrzeit offen":" · "+times.slice(0,3).join(", ")+" Uhr");}
-  backendNotice(){const v=this.status?.version;if(!v||vnum(v)>=vnum(VERSION.split(".").slice(0,2).join(".")+".0"))return "";return `<div class="notice warn" role="status"><b>Pi-Backend veraltet:</b> Dort läuft noch Version ${esc(v)}, die Karte ist ${VERSION}. Bis zum Update fehlen die getrennte Samstag/Sonntag-Auswahl, Weihnachtsmärkte und andere mehrtägige Angebote sowie die Ausflugsziele – deshalb wenige Einträge.</div>`;}
+  backendNotice(){const v=this.status?.version;if(!v||vnum(v)>=vnum(MIN_BACKEND))return "";return `<div class="notice warn" role="status"><b>Pi-Backend veraltet:</b> Dort läuft noch Version ${esc(v)}, die Karte braucht mindestens ${MIN_BACKEND}. Bis zum Update fehlen die getrennte Samstag/Sonntag-Auswahl, Weihnachtsmärkte und andere mehrtägige Angebote sowie die Ausflugsziele – deshalb wenige Einträge.</div>`;}
   otherDay(item){const days=item.weekend_days||[];if(days.length<2||!this.week)return "";return this.day==="sat"?"auch Sonntag":"auch Samstag";}
   routeLabel(r,long=false){if(!r)return "Fahrzeit unbekannt";if(r.status==="ok"||r.status==="stale"){const m=Math.max(mins(r.outbound_seconds),mins(r.return_seconds));return long?`ca. ${mins(r.outbound_seconds)} Min. hin · ca. ${mins(r.return_seconds)} Min. zurück · ${r.roundtrip_km??"?"} km gesamt`+(r.approximate_destination?" · bis Ortsmitte":""):`${m} Min. Pkw${r.approximate_destination?" (bis Ortsmitte)":""}`;}if(r.status==="estimated"){const m=mins(r.outbound_seconds);return long?`ca. ${m} Min. je Strecke (grob geschätzt) · ca. ${r.roundtrip_km} km gesamt${r.elbe_crossing?" · Elbquerung nötig":""}`:`ca. ${m} Min. (geschätzt)`;}return long?(r.reason||"Fahrzeit unbekannt"):"Fahrzeit unbekannt";}
   flags(item){const f=(item.flags||[]).map(x=>`<span class="flag">${esc(x)}</span>`);if(item.taste>=0.15)f.unshift('<span class="flag good">passt zu euren Bewertungen</span>');const o=this.otherDay(item);if(o)f.push(`<span class="flag">${esc(o)}</span>`);return f.length?`<div class="flags">${f.join("")}</div>`:"";}

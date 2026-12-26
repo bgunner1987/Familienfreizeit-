@@ -19,7 +19,13 @@ def load_bridge():
     ws = types.ModuleType("homeassistant.components.websocket_api")
     ws.websocket_command = lambda schema: lambda fn: fn
     ws.async_response = lambda fn: fn
+    ws.ActiveConnection = Connection
     sys.modules[ws.__name__] = ws
+    core = types.ModuleType("homeassistant.core")
+    core.HomeAssistant = Hass
+    const = types.ModuleType("homeassistant.const")
+    const.Platform = types.SimpleNamespace(BUTTON="button", SELECT="select", SENSOR="sensor")
+    sys.modules.update({core.__name__: core, const.__name__: const})
     for name, path in [
         ("custom_components", ROOT / "custom_components"),
         ("custom_components.familienfreizeit", ROOT / "custom_components/familienfreizeit"),
@@ -59,4 +65,5 @@ class Coordinator:
 
 class Hass:
     def __init__(self, coordinator):
-        self.data = {"familienfreizeit": {"harness-entry": coordinator}}
+        entry = types.SimpleNamespace(entry_id="harness-entry", runtime_data=coordinator)
+        self.config_entries = types.SimpleNamespace(async_loaded_entries=lambda domain: [entry])

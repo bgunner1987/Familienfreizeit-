@@ -1,0 +1,30 @@
+{
+  "entity": {
+    "button": {
+      "refresh": {
+        "default": "mdi:refresh"
+      }
+    },
+    "select": {
+      "mode": {
+        "default": "mdi:account-group"
+      },
+      "vehicle": {
+        "default": "mdi:car"
+      }
+    },
+    "sensor": {
+      "ai": {
+        "default": "mdi:brain"
+      },
+      "status": {
+        "default": "mdi:calendar-heart"
+      }
+    }
+  },
+  "services": {
+    "refresh": {
+      "service": "mdi:refresh"
+    }
+  }
+}
