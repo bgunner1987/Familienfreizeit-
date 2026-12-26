@@ -7,7 +7,7 @@ Das Pi-Backend bleibt bei 0.5.3 und muss nicht aktualisiert werden. Braucht **Ho
 **Behoben:**
 - Lehnte das Backend Heimzone oder Wetter ab, blieb die ganze Integration ausgefallen. Jetzt fehlt nur diese Zusatzinfo, die Vorschläge laden trotzdem.
 - Nach einem HA-Neustart konnten Heimzone und Prognose bis zu sechs Stunden fehlen, weil Zone oder Wetter-Entität noch nicht geladen waren.
-- Die Wetter-Entität ließ sich in den Optionen nicht mehr abwählen.
+- Die Wetter-Entität ließ sich in den Optionen nicht mehr abwählen. Jetzt vergisst auch das Backend die alte Prognose sofort.
 - „Begleitung“ sprang nach dem Umschalten kurz auf den alten Wert zurück.
 - Fehler beim Umstellen des Fahrzeugs erscheinen als verständliche Meldung statt nur im Protokoll; unerwartete Antworten des Backends ebenso.
 
@@ -21,6 +21,7 @@ Das Pi-Backend bleibt bei 0.5.3 und muss nicht aktualisiert werden. Braucht **Ho
 - Adresse und Secret stehen nicht mehr in den Optionen, sondern unter „Neu konfigurieren“. Bestehende Einträge werden automatisch umgestellt.
 - Die Karte vergleicht das Backend mit der Mindestversion 0.5.0 statt mit ihrer eigenen Version.
 - Der Sensor „KI-Status“ ist in neuen Installationen zunächst deaktiviert.
+- Das Symbol der Auswahl „Fahrzeug“ wechselt nicht mehr zwischen Verbrenner und Elektroauto.
 - Die Integration erfüllt alle zutreffenden Regeln der Qualitätsstufe Platin von Home Assistant (`quality_scale.yaml`, Selbsteinschätzung).
 
 ## 0.5.3 – 08.12.2026 (nur Pi-Backend)

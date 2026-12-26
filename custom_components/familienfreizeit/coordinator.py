@@ -98,7 +98,11 @@ class Coordinator(DataUpdateCoordinator[dict[str, Any]]):
             )
         weather: str = options.get(CONF_WEATHER) or ""
         self._weather_missing = bool(weather) and not self._weather_available()
-        if weather and not self._weather_missing:
+        if not weather:
+            # The backend keeps the last forecast until it gets a new one, so an
+            # entity that was removed from the options would count for 36 more hours.
+            payload.update({"weather": [], "weather_source": ""})
+        elif not self._weather_missing:
             payload.update(await self._async_forecast(weather))
         if payload:
             try:

@@ -78,6 +78,8 @@ async def test_polls_every_two_minutes(
             "home_lat": hass.config.latitude,
             "home_lon": hass.config.longitude,
             "home_label": "HA-Heimzone (lokal)",
+            "weather": [],
+            "weather_source": "",
         }
     ]
     backend.data("GET", "/status")["jobs"] = [{"id": "1", "state": "running"}]
@@ -185,7 +187,7 @@ async def test_no_home_zone(
         entry, options={**OPTIONS, "home_zone": "zone.gone"}
     )
     assert await hass.config_entries.async_setup(entry.entry_id)
-    assert backend.called("PUT", "/context") == []
+    assert backend.called("PUT", "/context") == [{"weather": [], "weather_source": ""}]
 
 
 async def test_forecast(

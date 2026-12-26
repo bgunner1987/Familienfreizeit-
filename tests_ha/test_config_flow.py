@@ -307,3 +307,6 @@ async def test_options(
     assert loaded.data == {"backend_url": URL, "service_secret": SECRET}
     assert loaded.state is ConfigEntryState.LOADED
     assert backend.calls[-1][2] == {"mode": "adults"}
+    # The backend would use the last forecast for another 36 hours otherwise.
+    context = backend.called("PUT", "/context")[-1]
+    assert (context["weather"], context["weather_source"]) == ([], "")
