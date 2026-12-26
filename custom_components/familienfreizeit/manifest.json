@@ -1,6 +1,7 @@
 {
   "domain": "familienfreizeit",
   "name": "Familienfreizeit",
+  "after_dependencies": ["zone"],
   "categories": ["local_services"],
   "codeowners": ["@bgunner1987"],
   "config_flow": true,

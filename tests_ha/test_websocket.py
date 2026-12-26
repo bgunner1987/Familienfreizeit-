@@ -60,6 +60,16 @@ async def test_write_refreshes_entities(
     assert hass.states.get("select.familienfreizeit_vehicle").state == "Elektroauto"
 
 
+async def test_admin_reads_one_source(
+    loaded: MockConfigEntry, backend: Backend, ask: Any
+) -> None:
+    """The source editor opens a single source."""
+    path = "/sources/" + "b" * 32
+    backend.answers["GET", path] = (200, {"name": "SYNTHETIC"})
+    answer = await ask(method="GET", path=path)
+    assert answer["result"] == {"name": "SYNTHETIC"}
+
+
 async def test_user_without_admin_rights(
     loaded: MockConfigEntry,
     backend: Backend,

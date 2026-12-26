@@ -2,6 +2,7 @@
 
 from datetime import timedelta
 import json
+import logging
 from pathlib import Path
 
 import aiohttp
@@ -27,7 +28,9 @@ def card_loaded(hass: HomeAssistant) -> bool:
     return ASSET_URL in hass.data[frontend.DATA_EXTRA_MODULE_URL].urls
 
 
-async def test_load_reload_unload(hass: HomeAssistant, loaded: MockConfigEntry) -> None:
+async def test_load_reload_unload(
+    hass: HomeAssistant, loaded: MockConfigEntry, caplog: pytest.LogCaptureFixture
+) -> None:
     """The panel survives a reload and goes with the entry, without warnings."""
     assert loaded.state is ConfigEntryState.LOADED
     panel = hass.data[frontend.DATA_PANELS][DOMAIN]
@@ -47,6 +50,8 @@ async def test_load_reload_unload(hass: HomeAssistant, loaded: MockConfigEntry) 
     assert not frontend.async_panel_exists(hass, DOMAIN)
     assert not card_loaded(hass)
     assert hass.states.get("select.familienfreizeit_company").state == "unavailable"
+    await hass.async_block_till_done()
+    assert [r for r in caplog.records if r.levelno >= logging.ERROR] == []
 
 
 async def test_second_entry_gets_its_own_panel(
@@ -237,7 +242,9 @@ async def test_device(
     hass: HomeAssistant, loaded: MockConfigEntry, device_registry: dr.DeviceRegistry
 ) -> None:
     """All entities belong to one service, with the version of the backend."""
-    device = device_registry.async_get_device(identifiers={(DOMAIN, loaded.entry_id)})
+    device = device_registry.async_get_device_by_identifier(
+        (DOMAIN, loaded.entry_id), loaded.entry_id
+    )
     assert device is not None
     assert device.entry_type is dr.DeviceEntryType.SERVICE
     assert device.sw_version == "0.5.3"

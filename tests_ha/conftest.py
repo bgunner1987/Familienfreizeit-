@@ -13,6 +13,7 @@ from pytest_homeassistant.test_util.aiohttp import (
 
 from custom_components.familienfreizeit.const import DOMAIN
 from homeassistant.core import HomeAssistant
+from homeassistant.setup import async_setup_component
 
 URL = "http://192.168.1.20:8766"
 SECRET = "synthetic-secret-for-tests-only-0123456789"
@@ -104,6 +105,12 @@ def backend(aioclient_mock: AiohttpClientMocker) -> Backend:
     for method in ("get", "post", "put", "delete"):
         aioclient_mock.request(method, re.compile(r"/api/v1/"), side_effect=handle)
     return fake
+
+
+@pytest.fixture(autouse=True)
+async def zone(hass: HomeAssistant) -> None:
+    """Home Assistant always sets up the zones, and this integration after them."""
+    assert await async_setup_component(hass, "zone", {})
 
 
 @pytest.fixture

@@ -102,7 +102,11 @@ async def test_unavailable_and_back(
     for _ in range(3):
         await poll(hass, freezer)
         assert hass.states.get(STATUS).state == "unavailable"
-    lines = [r for r in caplog.records if "unavailable" in r.getMessage()]
+    lines = [
+        r
+        for r in caplog.records
+        if DOMAIN in r.name and "unavailable" in r.getMessage()
+    ]
     assert len(lines) == 1
     assert lines[0].levelno == logging.INFO
 
@@ -137,7 +141,9 @@ async def test_unusable_answer(
     backend.answers["GET", "/status"] = answer
     await poll(hass, freezer)
     assert hass.states.get(STATUS).state == "unavailable"
-    assert "Traceback" not in caplog.text
+    errors = [r for r in caplog.records if r.levelno >= logging.ERROR]
+    assert len(errors) == 1
+    assert errors[0].exc_info is None
     backend.answers["GET", "/status"] = good
     await poll(hass, freezer)
     assert hass.states.get(STATUS).state == "bereit"
@@ -263,7 +269,9 @@ async def test_outdated_backend(
     issue = issue_registry.async_get_issue(DOMAIN, issue_id)
     assert issue is not None
     assert issue.translation_placeholders == {"version": "0.4.0", "minimum": "0.5.0"}
-    device = device_registry.async_get_device(identifiers={(DOMAIN, loaded.entry_id)})
+    device = device_registry.async_get_device_by_identifier(
+        (DOMAIN, loaded.entry_id), loaded.entry_id
+    )
     assert device is not None
     assert device.sw_version == "0.4.0"
 

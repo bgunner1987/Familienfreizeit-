@@ -55,10 +55,15 @@ async def async_show_panel(
         require_admin=False,
     )
 
+    shown = True
+
     @callback
     def remove_panel_when_unloaded() -> None:
-        if entry.state is not ConfigEntryState.NOT_LOADED:
+        nonlocal shown
+        # Home Assistant may call this again before it is unsubscribed.
+        if entry.state is not ConfigEntryState.NOT_LOADED or not shown:
             return
+        shown = False
         frontend.async_remove_panel(hass, panels.pop(entry.entry_id))
         if not panels:
             frontend.remove_extra_js_url(hass, ASSET_URL)

@@ -176,9 +176,8 @@ class Coordinator(DataUpdateCoordinator[dict[str, Any]]):
         else:
             ir.async_delete_issue(self.hass, DOMAIN, issue_id)
         registry = dr.async_get(self.hass)
-        device = registry.async_get_device(
-            identifiers={(DOMAIN, self.config_entry.entry_id)}
-        )
+        entry_id = self.config_entry.entry_id
+        device = registry.async_get_device_by_identifier((DOMAIN, entry_id), entry_id)
         if device and device.sw_version != version:
             registry.async_update_device(device.id, sw_version=version)
 

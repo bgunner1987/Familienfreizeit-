@@ -21,7 +21,7 @@ class HassKey(str):
 
 
 class Registry:
-    def async_get_device(self, **kw):
+    def async_get_device_by_identifier(self, *args):
         return None
 
 

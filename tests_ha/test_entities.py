@@ -229,3 +229,9 @@ async def test_diagnostics(
     assert result["backend"]["status"] == "backend_unavailable"
     assert SECRET not in str(result)
     assert URL not in str(result)
+
+    # Diagnostics matter most when the setup fails.
+    await hass.config_entries.async_reload(loaded.entry_id)
+    result = await get_diagnostics_for_config_entry(hass, hass_client, loaded)
+    assert result["backend"] == {"status": "unloaded"}
+    assert SECRET not in str(result)
